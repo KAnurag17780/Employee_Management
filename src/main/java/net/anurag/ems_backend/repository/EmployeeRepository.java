@@ -1,4 +1,4 @@
-package net.anurag.ems_backend.reopsitory;
+package net.anurag.ems_backend.repository;
 
 import net.anurag.ems_backend.entity.Employee;
 import org.springframework.data.jpa.repository.JpaRepository;
