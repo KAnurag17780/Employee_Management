@@ -40,4 +40,20 @@ public class EmployeeController
         return ResponseEntity.ok(employees);
     }
 
+        //build update Employee Rest API
+    @PutMapping("{id}")
+    public ResponseEntity<EmployeeDto> updateEmployee(@PathVariable("id") Long employeeId ,
+                                                      @RequestBody EmployeeDto updatedEmployee)
+    {
+        EmployeeDto employeeDto = employeeService.updateEmployee(employeeId , updatedEmployee);
+        return ResponseEntity.ok(employeeDto);
+    }
+
+    // delete employee rest API
+    @DeleteMapping("{id}")
+    public ResponseEntity<String> deleteEmployee(@PathVariable("id") Long employeeId)
+    {
+        employeeService.deleteEmployee(employeeId);
+        return ResponseEntity.ok("Employee deleted successfully");
+    }
 }
